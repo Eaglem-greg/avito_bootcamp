@@ -36,6 +36,16 @@ jupyter lab
 - формирует ансамбль;
 - сохраняет `submission.csv`, `submission-top10.txt` и `validation.json`.
 
+## Упаковка прогноза
+
+Если требуется повторно упаковать полный прогноз, удалите старый `submission-top10.txt` и выполните:
+
+```bash
+python pack_submission.py submission.csv --candidates test.csv.gz --output submission-top10.txt
+```
+
+`packed_sample_submission.csv` содержит пример упакованного ответа из комплекта задания.
+
 При необходимости пути к данным и результатам меняются в первой ячейке через `DATA_DIR` и `OUTPUT_DIR`. Чтобы пропустить валидацию, установите `VALIDATE = False`.
 
 На macOS для LightGBM может понадобиться:
